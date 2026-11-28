@@ -13,15 +13,10 @@ export type ProductRecord = {
   id: string; name: string; description: string; size?: string; price: string; active: boolean; purchaseMethod?: string; imageUrl?: string;
 };
 
-// The five broad starter ranges are unverified category placeholders, not itemised treatment prices.
-// Keep them editable in Admin, but do not publish them as customer-facing treatment prices.
-function isUnverifiedCategoryPrice(item: ServiceRecord): boolean {
-  const seed = trippleSServiceSeed.find(candidate => candidate.id === item.id);
-  if (!seed) return false;
-  return item.price.trim().replace(/^Estimated\\s+/i, "") === seed.price;
-}
+// Village's five published starter service groups and their supplied price bands are
+// customer-facing catalogue entries. Keep active admin-managed records visible publicly.
 function publicServiceList(items: ServiceRecord[]): ServiceRecord[] {
-  return items.filter(item => item.active && !isUnverifiedCategoryPrice(item));
+  return items.filter(item => item.active);
 }
 
 export type BookingStatus = "NEW" | "REVIEWING" | "APPROVED" | "PAYMENT_PENDING" | "CONFIRMED" | "NEEDS_CONTACT" | "DECLINED" | "RESCHEDULED" | "CANCELLED" | "NO_SHOW" | "FOLLOW_UP";
