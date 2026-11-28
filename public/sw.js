@@ -1,3 +1,66 @@
+// Village service worker: preserve Firebase background messaging and harden offline caching.
+self.addEventListener("notificationclick", (event) => {
+  event.stopImmediatePropagation();
+  event.notification.close();
+
+  const notificationData = event.notification.data || {};
+  const fcmPayload = notificationData.FCM_MSG || {};
+  const fcmData = fcmPayload.data || {};
+  const fcmOptions = fcmPayload.webpush?.fcmOptions || {};
+  const candidate = notificationData.link || fcmData.link || fcmOptions.link || "/account";
+  let destination;
+  try {
+    destination = new URL(candidate, self.location.origin);
+    if (destination.origin !== self.location.origin) destination = new URL("/account", self.location.origin);
+  } catch {
+    destination = new URL("/account", self.location.origin);
+  }
+
+  event.waitUntil((async () => {
+    const windows = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+    for (const client of windows) {
+      if (!client.url.startsWith(self.location.origin)) continue;
+      if (typeof client.navigate === "function" && client.url !== destination.href) {
+        try { await client.navigate(destination.href); } catch { /* Open a fresh same-origin window below. */ }
+      }
+      if (typeof client.focus === "function") return client.focus();
+    }
+    return self.clients.openWindow(destination.href);
+  })());
+});
+
+importScripts(
+  "https://www.gstatic.com/firebasejs/11.9.0/firebase-app-compat.js",
+  "https://www.gstatic.com/firebasejs/11.9.0/firebase-messaging-compat.js"
+);
+
+let villageMessaging = null;
+try {
+  firebase.initializeApp({
+    apiKey: "AIzaSyDOgUYyu2ZEMbZjb3mVtnjYD_lzEl79wzg",
+    authDomain: "tripple-s-wellness-spa.firebaseapp.com",
+    projectId: "tripple-s-wellness-spa",
+    storageBucket: "tripple-s-wellness-spa.firebasestorage.app",
+    messagingSenderId: "742237320978",
+    appId: "1:742237320978:web:0d8d422c03de028f6965cb",
+    measurementId: "G-L5VDQ5Q4YJ"
+  });
+  villageMessaging = firebase.messaging();
+  villageMessaging.onBackgroundMessage((payload) => {
+    const title = payload.notification?.title || "Village Wellness Spa update";
+    const body = payload.notification?.body || "Open My Village Wellness Spa to review your appointment.";
+    const link = payload.fcmOptions?.link || payload.data?.link || "/account";
+    return self.registration.showNotification(title, {
+      body,
+      icon: "/icon.svg",
+      badge: "/icon.svg",
+      data: { link }
+    });
+  });
+} catch (error) {
+  console.warn("[Village Wellness Spa] background push unavailable", error);
+}
+
 const CACHE_PREFIX = "village-wellness-spa-";
 const CACHE_NAME = "village-wellness-spa-shell-v2";
 const STATIC_CACHE = "village-wellness-spa-static-v2";
@@ -20,29 +83,6 @@ self.addEventListener("activate", (event) => {
       .filter((key) => key.startsWith(CACHE_PREFIX) && ![CACHE_NAME, STATIC_CACHE, NEXT_CACHE].includes(key))
       .map((key) => caches.delete(key)));
     await self.clients.claim();
-  })());
-});
-
-self.addEventListener("notificationclick", (event) => {
-  event.notification.close();
-  const candidate = event.notification.data && event.notification.data.link;
-  let destination;
-  try {
-    destination = new URL(typeof candidate === "string" ? candidate : "/account", self.location.origin);
-    if (destination.origin !== self.location.origin) destination = new URL("/account", self.location.origin);
-  } catch {
-    destination = new URL("/account", self.location.origin);
-  }
-  event.waitUntil((async () => {
-    const windows = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
-    for (const client of windows) {
-      if (new URL(client.url).origin !== self.location.origin) continue;
-      if (client.url !== destination.href && typeof client.navigate === "function") {
-        try { await client.navigate(destination.href); } catch { /* Open a new window below if navigation fails. */ }
-      }
-      if (typeof client.focus === "function") return client.focus();
-    }
-    return self.clients.openWindow(destination.href);
   })());
 });
 
