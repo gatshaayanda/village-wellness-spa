@@ -1153,3 +1153,44 @@
 @media(max-width:640px){.villageUsageMeterPanel .panelHeading{display:grid}.villageUsageMeterMeta{align-items:flex-start;flex-direction:column}.villageLocalUsageStats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .villageOwnerSignal{display:grid;gap:14px;margin:0 0 18px}.villageOwnerSignal .panelHeading{margin:0}.villageOwnerSignalGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.villageOwnerSignalGrid article{display:grid;gap:6px;min-width:0;padding:12px;border:1px solid #eee3e8;border-radius:11px;background:#fff}.villageOwnerSignalGrid article span{color:#796b71;font-size:.68rem;line-height:1.35}.villageOwnerSignalGrid article strong{color:#4b2c39;font-size:1.35rem}.villageOwnerSignalMeter{display:grid;gap:7px}.villageOwnerSignalMeter>div:first-child{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.76rem}.villageOwnerSignalMeter>div:first-child b{color:#6b3c1b}.villageOwnerSignalMeter>div:first-child b span{color:#82747a;font-size:.68rem}.villageOwnerSignalMeter>small{color:#82747a;font-size:.67rem}.villageOwnerSignal>.slotHint{margin:0}@media(max-width:700px){.villageOwnerSignalGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.villageOwnerSignalGrid article{padding:10px}.villageOwnerSignalGrid article strong{font-size:1.15rem}}
+
+
+/* Village entry screen: two clear doors into the existing customer and admin experiences. */
+.villageEntryPage{min-height:100svh;display:flex;flex-direction:column;background:#fff9fb;color:#432b35}
+.villageEntryHeader{width:min(1080px,calc(100% - 40px));min-height:82px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #f0e2e8}
+.villageEntryBrand{display:flex;align-items:center;gap:11px;color:#432b35;font-family:Georgia,serif;font-size:1.12rem;font-weight:700}
+.villageEntryBrand img{width:42px;height:42px;object-fit:contain}
+.villageEntryBrand strong{display:block;font:800 .58rem/1.2 Arial,sans-serif;letter-spacing:.18em;color:#a52d65}
+.villageEntryLocation,.villageEntryEyebrow,.villageEntryChoiceLabel{font-size:.63rem;font-weight:850;letter-spacing:.16em;color:#9b5875}
+.villageEntryMain{width:min(920px,calc(100% - 40px));margin:auto;padding:68px 0 76px}
+.villageEntryIntro{text-align:center;margin-bottom:34px}
+.villageEntryIntro h1{margin:12px 0 5px;font:500 clamp(3rem,7vw,5rem)/.98 Georgia,serif;letter-spacing:-.055em;color:#4b2c39}
+.villageEntryIntro p{margin:0;color:#786873;font-size:.98rem}
+.villageEntryChoices{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.villageEntryChoice{min-width:0;display:flex;flex-direction:column;align-items:flex-start;padding:30px;border:1px solid #ecdce4;border-radius:18px;background:#fff;box-shadow:0 14px 38px #4b20300b}
+.villageEntryCustomer{background:linear-gradient(150deg,#fff 0%,#fff7fa 100%)}
+.villageEntryAdmin{background:linear-gradient(150deg,#fff 0%,#fbf8f5 100%)}
+.villageEntryChoiceIcon{width:43px;height:43px;display:grid;place-items:center;border-radius:13px;background:#ffedf4;color:#b62968;font-size:1.35rem;margin-bottom:23px}
+.villageEntryAdmin .villageEntryChoiceIcon{background:#f3eee9;color:#6b3c1b}
+.villageEntryChoice h2{margin:9px 0 10px;font:500 clamp(1.65rem,3vw,2.25rem)/1.05 Georgia,serif;letter-spacing:-.035em;color:#4b2c39}
+.villageEntryChoice>p{min-height:76px;margin:0 0 22px;color:#786873;font-size:.86rem;line-height:1.65}
+.villageEntryPrimary,.villageEntryAdminLink{width:100%;min-height:49px;display:flex;align-items:center;justify-content:space-between;padding:0 17px;border-radius:9px;font-size:.84rem;font-weight:850}
+.villageEntryPrimary{background:#e52b7c;color:#fff}
+.villageEntryAdminLink{background:#6b3c1b;color:#fff}
+.villageEntryQuickLinks{display:flex;flex-wrap:wrap;gap:9px 15px;margin-top:17px}
+.villageEntryQuickLinks a{font-size:.72rem;font-weight:800;color:#a52d65;text-decoration:underline;text-underline-offset:3px}
+.villageEntryAdmin>small{margin-top:17px;color:#82747a;font-size:.7rem;line-height:1.5}
+.villageEntryFooter{width:min(1080px,calc(100% - 40px));margin:0 auto;padding:18px 0;display:flex;justify-content:space-between;gap:12px;border-top:1px solid #f0e2e8;color:#887982;font-size:.68rem}
+.villageEntryAnnouncement{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;padding:10px 16px;background:#fff0f6;color:#63364b;font-size:.78rem}
+@media(max-width:640px){
+ .villageEntryHeader{width:calc(100% - 28px);min-height:70px}
+ .villageEntryBrand img{width:37px;height:37px}
+ .villageEntryLocation{font-size:.52rem;letter-spacing:.1em}
+ .villageEntryMain{width:calc(100% - 28px);padding:48px 0}
+ .villageEntryIntro{margin-bottom:25px}
+ .villageEntryChoices{grid-template-columns:1fr;gap:12px}
+ .villageEntryChoice{padding:22px;border-radius:14px}
+ .villageEntryChoiceIcon{margin-bottom:17px}
+ .villageEntryChoice>p{min-height:0;margin-bottom:18px}
+ .villageEntryFooter{width:calc(100% - 28px)}
+}
