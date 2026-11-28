@@ -1194,3 +1194,22 @@
  .villageEntryChoice>p{min-height:0;margin-bottom:18px}
  .villageEntryFooter{width:calc(100% - 28px)}
 }
+
+
+/* Iteration 13 Store · Account · Briefcase entry for Village Wellness Spa. */
+.villageStoreAnnouncement{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px;background:#fff0f6;color:#63364b;font-size:.76rem;line-height:1.45}
+.villageStoreAnnouncement strong{font-weight:850}
+.villageRefreshHeaderAccount{color:#6b3c1b;font-size:.76rem;font-weight:850}
+.villageRefreshNote a{color:#fff;text-decoration:underline;text-underline-offset:3px;font-weight:800}
+.villageRefreshCategoryLinks{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.villageRefreshCategoryLinks a{padding:7px 10px;border:1px solid #eee3e8;border-radius:999px;color:#6b3c1b;background:#fff;font-size:.68rem;font-weight:750}
+.villageBriefcaseLauncher{position:fixed;z-index:50;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));display:grid;place-items:center;width:54px;height:54px;border:1px solid #ffffff55;border-radius:50%;background:#6b3c1b;color:#fff;box-shadow:0 8px 24px #2d172533;transition:transform .16s,background .16s}
+.villageBriefcaseLauncher:hover{transform:translateY(-2px);background:#4b2c39}
+.villageBriefcaseLauncher:focus-visible{outline:3px solid #e52b7c;outline-offset:4px}
+.villageBriefcaseLauncher svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.villageHomeRefresh{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+@media(max-width:700px){
+ .villageRefreshHeaderAccount{font-size:.7rem}
+ .villageRefreshHeader .villageHeaderActions{gap:12px}
+ .villageBriefcaseLauncher{width:52px;height:52px;right:14px;bottom:max(14px,env(safe-area-inset-bottom))}
+}
